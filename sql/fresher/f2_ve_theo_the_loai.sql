@@ -1,6 +1,7 @@
 -- F2. Số phim và số vé theo thể loại (xem đề).
-select genre, count(distinct m.id) as movie_count, sum(tickets_sold) as total_tickets_sold
+select m.genre, count(distinct m.id) as so_phim, coalesce(sum(b.quantity), 0) as so_ve
 from movies m
-join showtimes s on m.id = s.movie_id
-group by genre
-order by genre asc;
+left join showtimes s on s.movie_id = m.id
+left join bookings b on b.showtime_id = s.id and b.status = 'CONFIRMED'
+group by m.genre
+order by so_ve desc, m.genre asc;

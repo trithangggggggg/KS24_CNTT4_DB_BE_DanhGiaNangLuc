@@ -3,7 +3,7 @@ package vn.rikkei.cinemabox.showtime;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/room")
+@RequestMapping("/api/rooms")
 public class RoomController {
     private final RoomService roomService;
     public RoomController(RoomService roomService) {

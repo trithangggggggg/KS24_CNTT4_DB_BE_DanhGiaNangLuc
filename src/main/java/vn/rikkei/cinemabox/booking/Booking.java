@@ -11,6 +11,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import vn.rikkei.cinemabox.customer.Customer;
 import vn.rikkei.cinemabox.showtime.Showtime;
 
@@ -51,7 +52,7 @@ public class Booking {
     @PrePersist
     void prePersist() {
         if (createdAt == null) {
-            createdAt = LocalDateTime.now();
+            createdAt = LocalDateTime.now().truncatedTo(ChronoUnit.MICROS);
         }
     }
 
